@@ -130,7 +130,15 @@
     render();
     showToast('Transaction removed');
   }
-
+function resetAllTransactions() {
+  const totalCount = state.transactions.length;
+  state.transactions = [];
+  STORE.saveState(state);
+  closeResetMonthModal();
+  render();
+  showToast('Cleared ' + totalCount + ' transaction' + (totalCount === 1 ? '' : 's') + ' across all months');
+}
+  
   function getCategoryObj(id) {
     return DATA.CATEGORIES.find(function (c) { return c.id === id; }) || DATA.CATEGORIES[0];
   }
