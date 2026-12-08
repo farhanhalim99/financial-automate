@@ -307,6 +307,13 @@
   }
 
   function renderTransactionsTab(analytics) {
+    const resetBtn = $('resetMonthTxBtn');
+    if (resetBtn) {
+      const hasTxs = analytics.transactions.length > 0;
+      resetBtn.disabled = !hasTxs;
+      resetBtn.textContent = 'Reset ' + formatMonthLabel(state.selectedMonth);
+    }
+
     const q = txSearchQuery.trim().toLowerCase();
     const filtered = analytics.transactions.filter(function (t) {
       if (txMethodFilter !== 'all' && t.method !== txMethodFilter) return false;
@@ -504,6 +511,42 @@
 
   function closeQuickModal() {
     $('quickModalBackdrop').classList.add('hidden');
+  }
+
+  function openResetMonthModal() {
+    const monthLabel = formatMonthLabel(state.selectedMonth);
+    const analytics = STORE.getMonthAnalytics(state, state.selectedMonth);
+    const count = analytics.transactions.length;
+    if (count === 0) {
+      showToast('No transactions to reset for ' + monthLabel);
+      return;
+    }
+
+    $('confirmResetTitle').textContent = 'Reset ' + monthLabel + ' Transactions?';
+    const amountText = state.privacyMode ? 'RM ••••' : formatRm(analytics.totalSpent);
+    $('confirmResetMessage').textContent =
+      'This will permanently delete all ' + count + ' transaction' + (count === 1 ? '' : 's') +
+      ' (' + amountText + ') in ' + monthLabel + '. Your salary, deductions, budget caps, and other months will stay intact.';
+    $('confirmResetMonthBtn').textContent = 'Reset ' + monthLabel;
+    $('confirmResetModalBackdrop').classList.remove('hidden');
+  }
+
+  function closeResetMonthModal() {
+    $('confirmResetModalBackdrop').classList.add('hidden');
+  }
+
+  function resetSelectedMonthTransactions() {
+    const targetMonth = state.selectedMonth;
+    const monthLabel = formatMonthLabel(targetMonth);
+    const beforeCount = state.transactions.length;
+    state.transactions = state.transactions.filter(function (t) {
+      return (t.date || '').slice(0, 7) !== targetMonth;
+    });
+    const removedCount = beforeCount - state.transactions.length;
+    STORE.saveState(state);
+    closeResetMonthModal();
+    render();
+    showToast('Reset ' + removedCount + ' transaction' + (removedCount === 1 ? '' : 's') + ' for ' + monthLabel);
   }
 
   function setModalMode(mode) {
@@ -741,6 +784,19 @@
     $('exportJsonBtn').addEventListener('click', function () {
       downloadFile('financial-automate-backup.json', STORE.exportJson(state), 'application/json');
       showToast('Full JSON backup downloaded');
+    });
+
+    $('resetMonthTxBtn').addEventListener('click', openResetMonthModal);
+    $('cancelResetMonthBtn').addEventListener('click', closeResetMonthModal);
+    $('confirmResetMonthBtn').addEventListener('click', resetSelectedMonthTransactions);
+    $('confirmResetModalBackdrop').addEventListener('click', function (e) {
+      if (e.target === $('confirmResetModalBackdrop')) closeResetMonthModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeQuickModal();
+        closeResetMonthModal();
+      }
     });
 
     // Auto-capture tab
