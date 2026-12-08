@@ -226,6 +226,7 @@
             <div class="toolbar-actions">
               <button id="exportCsvBtn" class="btn-secondary-sm">Export CSV</button>
               <button id="exportJsonBtn" class="btn-secondary-sm">Backup JSON</button>
+              <button id="resetMonthTxBtn" class="btn-danger-sm">Reset Month</button>
             </div>
           </div>
 
@@ -618,6 +619,25 @@
           <button type="button" id="cancelModalParseBtn" class="btn-secondary">Cancel</button>
           <button type="button" id="modalParseSubmitBtn" class="btn-primary">Extract &amp; Save</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Month Confirmation Modal -->
+  <div id="confirmResetModalBackdrop" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmResetTitle" aria-describedby="confirmResetMessage">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="confirm-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+        </svg>
+      </div>
+      <h3 id="confirmResetTitle" class="modal-title confirm-title">Reset Month Transactions?</h3>
+      <p id="confirmResetMessage" class="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" id="cancelResetMonthBtn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmResetMonthBtn" class="btn-danger">Reset All Transactions</button>
       </div>
     </div>
   </div>

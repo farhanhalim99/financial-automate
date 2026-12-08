@@ -323,6 +323,47 @@ textarea {
   background: rgba(255, 59, 48, 0.14);
 }
 
+.btn-danger-sm {
+  border: 1px solid rgba(255, 59, 48, 0.25);
+  background: rgba(255, 59, 48, 0.08);
+  color: var(--apple-red);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-danger-sm:hover:not(:disabled) {
+  background: rgba(255, 59, 48, 0.16);
+}
+
+.btn-danger-sm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  border: none;
+  background: var(--apple-red-bright);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+.btn-danger:hover {
+  opacity: 0.92;
+}
+
+.btn-danger:active {
+  transform: scale(0.98);
+}
+
 /* Main Content & Grid */
 .main-content {
   max-width: 1240px;
@@ -1510,6 +1551,39 @@ textarea {
   padding: 24px;
   box-shadow: var(--shadow-modal);
   animation: fadeSlide 0.22s var(--ease-apple);
+}
+
+.modal-sheet-sm {
+  max-width: 400px;
+  text-align: center;
+}
+
+.confirm-icon-wrap {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--apple-red);
+  display: grid;
+  place-items: center;
+}
+
+.confirm-title {
+  margin-bottom: 8px;
+}
+
+.confirm-message {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .modal-head {
