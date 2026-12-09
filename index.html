@@ -36,14 +36,62 @@
         </nav>
 
         <div class="topbar-actions">
-          <div class="month-stepper" aria-label="Month selector">
-            <button id="prevMonthBtn" class="icon-btn" title="Previous month" aria-label="Previous month">
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 15l-5-5 5-5"/></svg>
+          <div class="topbar-actions">
+          <div class="popover-anchor">
+            <button id="viewMenuBtn" type="button" class="btn-secondary-sm popover-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="viewMenuPopover">
+              <span id="currentViewLabel">Overview</span>
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg>
             </button>
-            <span id="currentMonthLabel" class="month-label">Dec 2026</span>
-            <button id="nextMonthBtn" class="icon-btn" title="Next month" aria-label="Next month">
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
-            </button>
+
+            <div id="viewMenuPopover" class="popover-banner hidden" role="menu" aria-label="Switch view">
+              <div class="popover-banner-head">Switch View</div>
+              <button type="button" class="popover-option is-active" data-tab="overview" role="menuitemradio" aria-checked="true">Overview</button>
+              <button type="button" class="popover-option" data-tab="transactions" role="menuitemradio" aria-checked="false">Transactions</button>
+              <button type="button" class="popover-option" data-tab="autocapture" role="menuitemradio" aria-checked="false">Auto-Capture</button>
+              <button type="button" class="popover-option" data-tab="salary" role="menuitemradio" aria-checked="false">Salary &amp; Budgets</button>
+            </div>
+          </div>
+
+          <div class="popover-anchor">
+            <div class="month-stepper" aria-label="Month selector">
+              <button id="prevMonthBtn" type="button" class="icon-btn" title="Previous month" aria-label="Previous month">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 15l-5-5 5-5"/></svg>
+              </button>
+              <button id="currentMonthBtn" type="button" class="month-picker-btn" aria-haspopup="true" aria-expanded="false" aria-controls="monthPickerPopover" title="Pick a month">
+                <span id="currentMonthLabel" class="month-label">Dec 2026</span>
+                <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg>
+              </button>
+              <button id="nextMonthBtn" type="button" class="icon-btn" title="Next month" aria-label="Next month">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
+              </button>
+            </div>
+
+            <div id="monthPickerPopover" class="popover-banner month-picker-popover hidden" role="dialog" aria-label="Select month">
+              <div class="month-picker-top">
+                <button id="pickerPrevYearBtn" type="button" class="icon-btn" title="Previous year" aria-label="Previous year">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 15l-5-5 5-5"/></svg>
+                </button>
+                <span id="pickerYearLabel" class="picker-year-label">2026</span>
+                <button id="pickerNextYearBtn" type="button" class="icon-btn" title="Next year" aria-label="Next year">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div id="monthGridButtons" class="month-grid"></div>
+            </div>
+          </div>
+
+          <button id="privacyToggleBtn" type="button" class="icon-btn icon-btn-pill" title="Hide/show amounts" aria-label="Toggle privacy mode">
+            <svg id="privacyIconEye" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+
+          <button id="openQuickModalBtn" type="button" class="btn-primary">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+            <span>Log / Parse</span>
+          </button>
+        </div>
           </div>
 
           <button id="privacyToggleBtn" class="icon-btn icon-btn-pill" title="Hide/show amounts" aria-label="Toggle privacy mode">
