@@ -1755,3 +1755,151 @@ textarea {
     padding: 7px 9px;
   }
 }
+
+.popover-anchor {
+  position: relative;
+}
+
+.popover-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.month-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.month-picker-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.popover-banner {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 196px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: fadeSlide 0.18s var(--ease-apple);
+}
+
+.popover-banner-head {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  padding: 4px 10px 2px;
+}
+
+.popover-option {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.popover-option:hover {
+  background: var(--bg-subtle);
+}
+
+.popover-option.is-active {
+  background: rgba(0, 113, 227, 0.12);
+  color: var(--apple-blue);
+  font-weight: 600;
+}
+
+.month-picker-popover {
+  width: 224px;
+  padding: 10px;
+}
+
+.month-picker-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.picker-year-label {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.month-option-btn {
+  border: 1px solid transparent;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  padding: 7px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.month-option-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.month-option-btn.is-active {
+  background: var(--apple-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .popover-banner {
+    right: auto;
+    left: 0;
+  }
+  .month-picker-popover {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
