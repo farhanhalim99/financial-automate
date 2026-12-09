@@ -1684,11 +1684,48 @@ textarea {
 
 @media (max-width: 680px) {
   .topbar-inner {
+    flex-wrap: wrap;
     padding: 10px 16px;
+    gap: 8px 10px;
+  }
+  .brand {
+    flex: 1 1 150px;
+    min-width: 0;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .brand-name {
+    font-size: 14.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-sub,
   .brand-pill {
     display: none;
+  }
+  .topbar-actions {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+  .month-stepper {
+    padding: 2px 4px;
+    gap: 2px;
+  }
+  .month-label {
+    font-size: 12px;
+    min-width: 62px;
+  }
+  .icon-btn-pill {
+    width: 30px;
+    height: 30px;
+  }
+  .btn-primary {
+    padding: 7px 11px;
+    font-size: 12px;
   }
   .main-content {
     padding: 16px 14px 48px;
@@ -1707,5 +1744,14 @@ textarea {
   .sim-grid,
   .budget-compare-strip {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .btn-primary span {
+    display: none;
+  }
+  .btn-primary {
+    padding: 7px 9px;
   }
 }
