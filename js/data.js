@@ -1,4 +1,4 @@
-/* Financial Automate - Data Model, Malaysian Statutory Helpers & Seed Data */
+/* Ringgit Flow - Data Model, Malaysian Statutory Helpers & Seed Data */
 (function (global) {
   'use strict';
 
@@ -169,7 +169,7 @@
     ];
 
     return {
-      appName: 'Financial Automate',
+      appName: 'Ringgit Flow',
       currency: 'RM',
       autoCaptureEnabled: {
         apple_pay: true,
