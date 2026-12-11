@@ -1836,48 +1836,83 @@ textarea {
 @media (max-width: 680px) {
   .topbar-inner {
     flex-wrap: wrap;
-    padding: 10px 14px;
+    padding: 10px 12px;
     gap: 8px;
   }
 
   .brand {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
     min-width: 0;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .brand-name {
+    font-size: 14.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub,
+  .brand-pill {
+    display: none;
   }
 
   .topbar-actions {
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 5px;
   }
 
   .popover-trigger {
-    padding: 7px 12px;
-    font-size: 12.5px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  #currentViewLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 68px;
   }
 
   .month-stepper {
-    padding: 2px 5px;
-    gap: 2px;
+    padding: 2px 3px;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+
+  .month-stepper .icon-btn {
+    width: 22px;
+    height: 22px;
   }
 
   .month-label {
-    font-size: 12.5px;
-    min-width: 66px;
+    font-size: 11.5px;
+    min-width: 54px;
+    padding: 0 2px;
   }
 
   .icon-btn-pill {
-    margin-left: auto;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
   }
 
   #openQuickModalBtn.btn-primary {
-    padding: 7px 13px;
-    font-size: 12.5px;
+    padding: 6px 9px;
+    font-size: 11.5px;
+    gap: 4px;
+    flex-shrink: 0;
   }
 
   .popover-banner {
@@ -1886,8 +1921,22 @@ textarea {
   }
 
   .month-picker-popover {
-    left: 0;
-    transform: none;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 400px) {
+  #openQuickModalBtn.btn-primary span {
+    display: none;
+  }
+
+  #openQuickModalBtn.btn-primary {
+    padding: 6px 8px;
+  }
+
+  #currentViewLabel {
+    max-width: 56px;
   }
 }
 
