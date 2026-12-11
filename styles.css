@@ -149,44 +149,6 @@ textarea {
 }
 
 /* Apple Segmented Control */
-.segmented-nav {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(118, 118, 128, 0.12);
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  gap: 2px;
-}
-
-.seg-btn {
-  border: none;
-  background: transparent;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
-  white-space: nowrap;
-}
-
-.seg-btn:hover {
-  color: var(--text-primary);
-}
-
-.seg-btn.is-active {
-  background: #ffffff;
-  color: var(--text-primary);
-  font-weight: 600;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.mobile-nav-wrap {
-  display: none;
-  padding: 0 16px 10px;
-}
-
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -1672,13 +1634,6 @@ textarea {
   .bento-two,
   .guides-grid {
     grid-template-columns: 1fr;
-  }
-  .segmented-nav:not(.segmented-nav-mobile) {
-    display: none;
-  }
-  .mobile-nav-wrap {
-    display: flex;
-    justify-content: center;
   }
 }
 
