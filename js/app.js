@@ -433,7 +433,9 @@
     $('currentMonthLabel').textContent = formatMonthLabel(state.selectedMonth);
     if ($('currentViewLabel')) {
       $('currentViewLabel').textContent = VIEW_LABELS[activeTab] || 'Overview';
-  
+    }
+
+    const analytics = STORE.getMonthAnalytics(state, state.selectedMonth);
 
     if (activeTab === 'overview') renderOverview(analytics);
     else if (activeTab === 'transactions') renderTransactionsTab(analytics);
@@ -680,7 +682,6 @@
       if (!e.target.closest('.popover-anchor')) {
         closePopovers();
       }
-    });
     });
 
     document.addEventListener('click', function (e) {
