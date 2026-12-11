@@ -1839,23 +1839,55 @@ textarea {
     padding: 10px 14px;
     gap: 8px;
   }
+
   .brand {
-    flex: 1 1 100%;
+    flex: 1 1 auto;
     min-width: 0;
   }
+
   .topbar-actions {
     width: 100%;
-    justify-content: space-between;
+    display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
   }
+
+  .popover-trigger {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+
+  .month-stepper {
+    padding: 2px 5px;
+    gap: 2px;
+  }
+
+  .month-label {
+    font-size: 12.5px;
+    min-width: 66px;
+  }
+
+  .icon-btn-pill {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+  }
+
+  #openQuickModalBtn.btn-primary {
+    padding: 7px 13px;
+    font-size: 12.5px;
+  }
+
   .popover-banner {
     right: auto;
     left: 0;
   }
+
   .month-picker-popover {
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    transform: none;
   }
 }
 
