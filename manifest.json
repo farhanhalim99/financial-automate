@@ -1,7 +1,7 @@
 {
   "name": "RinggitFlow",
   "short_name": "RinggitFlow",
-  "start_url": "./index.html",
+  "start_url": ".",
   "display": "standalone",
   "background_color": "#eef2f8",
   "theme_color": "#eef2f8",
