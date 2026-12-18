@@ -122,20 +122,19 @@
   function parseUrlCapture(searchString) {
     if (!searchString) return null;
     const params = new URLSearchParams(searchString);
-    if (!params.get('capture') && !params.get('amount')) return null;
+    if (params.get('auto') !== '1' && !params.get('capture') && !params.get('amount')) return null;
 
     const amount = parseFloat(params.get('amount') || '0');
     if (isNaN(amount) || amount <= 0) return null;
 
-    const merchant = (params.get('merchant') || 'Shortcut Tap').trim();
-    const rawMethod = (params.get('method') || 'apple_pay').toLowerCase();
-    let method = 'apple_pay';
-    if (rawMethod.indexOf('samsung') !== -1) method = 'samsung_pay';
-    else if (rawMethod.indexOf('duitnow') !== -1 || rawMethod.indexOf('qr') !== -1) method = 'duitnow_qr';
-    else if (rawMethod.indexOf('manual') !== -1) method = 'manual';
+    const rawMethod = params.get('channel') || params.get('method') || params.get('rail') || '';
+    const detectedFromText = detectPaymentMethod((params.get('merchant') || '') + ' ' + (params.get('note') || ''));
+    const method = normalizePaymentMethod(rawMethod) || (detectedFromText !== 'manual' ? detectedFromText : 'apple_pay');
 
-    const category = params.get('category') || detectCategory(merchant, '');
     const methodObj = global.FA_DATA.PAYMENT_METHODS.find(function (m) { return m.id === method; });
+    const merchant = (params.get('merchant') || ((methodObj ? methodObj.short : 'Auto') + ' Payment')).trim();
+    const category = params.get('category') || detectCategory(merchant, params.get('note') || '');
+    const ref = (params.get('ref') || '').trim();
 
     return {
       merchant: merchant,
@@ -143,12 +142,60 @@
       category: category,
       method: method,
       date: params.get('date') || getLocalIsoNow(),
-      source: 'Shortcut · ' + (methodObj ? methodObj.short : 'Auto'),
-      note: params.get('note') || 'Captured via URL shortcut'
+      source: 'Auto · ' + (methodObj ? methodObj.short : 'Rail'),
+      note: params.get('note') || 'Captured via URL automation',
+      ref: ref
     };
   }
 
-  global.FA_PARSER = {
+  function normalizePaymentMethod(raw) {
+    const lower = String(raw || '').toLowerCase().trim();
+    if (!lower) return null;
+    if (
+      lower.indexOf('apple pay') !== -1 ||
+      lower.indexOf('apple wallet') !== -1 ||
+      lower.indexOf('applepay') !== -1 ||
+      lower === 'ap' ||
+      lower === 'apple_pay'
+    ) {
+      return 'apple_pay';
+    }
+    if (
+      lower.indexOf('samsung pay') !== -1 ||
+      lower.indexOf('samsung wallet') !== -1 ||
+      lower.indexOf('samsungpay') !== -1 ||
+      lower.indexOf('galaxy pay') !== -1 ||
+      lower === 'sp' ||
+      lower === 'samsung_pay'
+    ) {
+      return 'samsung_pay';
+    }
+    if (
+      lower.indexOf('duitnow') !== -1 ||
+      lower.indexOf('duit now') !== -1 ||
+      lower.indexOf('qr pay') !== -1 ||
+      lower.indexOf('qrpay') !== -1 ||
+      /\bqr\b/.test(lower) ||
+      lower.indexOf('tng ewallet') !== -1 ||
+      lower.indexOf('tng') !== -1 ||
+      lower.indexOf('mae') !== -1 ||
+      lower === 'dn' ||
+      lower === 'duitnow_qr'
+    ) {
+      return 'duitnow_qr';
+    }
+    if (lower === 'manual' || lower === 'card') {
+      return 'manual';
+    }
+    return null;
+  }
+
+  function detectPaymentMethod(text) {
+    return normalizePaymentMethod(text) || 'manual';
+  }
+
+ global.FA_PARSER = {
+    normalizePaymentMethod: normalizePaymentMethod,
     detectCategory: detectCategory,
     detectPaymentMethod: detectPaymentMethod,
     parseNotificationText: parseNotificationText,
