@@ -206,6 +206,27 @@
     return [header.join(',')].concat(rows).join('\n');
   }
 
+  function isDuplicateTransaction(state, candidate) {
+    if (!state || !Array.isArray(state.transactions) || !candidate) return false;
+    const candRef = String(candidate.ref || '').trim();
+    const candAmount = Number(candidate.amount || 0).toFixed(2);
+    const candMerchant = String(candidate.merchant || '').trim().toLowerCase();
+    const candMethod = String(candidate.method || '');
+    const candTime = new Date(candidate.date || '').getTime();
+
+    return state.transactions.some(function (existing) {
+      if (candRef && existing.ref && String(existing.ref).trim() === candRef) {
+        return true;
+      }
+      const sameAmount = Number(existing.amount || 0).toFixed(2) === candAmount;
+      const sameMerchant = String(existing.merchant || '').trim().toLowerCase() === candMerchant;
+      const sameMethod = String(existing.method || '') === candMethod;
+      const existingTime = new Date(existing.date || '').getTime();
+      const withinWindow = !isNaN(candTime) && !isNaN(existingTime) && Math.abs(candTime - existingTime) <= 30000;
+      return sameAmount && sameMerchant && sameMethod && withinWindow;
+    });
+  }
+
   global.FA_STORE = {
     clone: clone,
     loadState: loadState,
@@ -215,6 +236,7 @@
     getMonthTransactions: getMonthTransactions,
     getMonthAnalytics: getMonthAnalytics,
     exportJson: exportJson,
-    exportCsv: exportCsv
+    exportCsv: exportCsv,
+    isDuplicateTransaction: isDuplicateTransaction
   };
 })(window);
