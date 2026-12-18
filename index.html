@@ -391,37 +391,38 @@
           </div>
 
           <div class="guides-grid">
-            <div class="guide-card">
-              <div class="guide-badge">iPhone · Apple Pay</div>
-              <h3>iOS Shortcuts “Transaction” Trigger</h3>
-              <ol>
-                <li>Turn <strong>ON</strong> the <strong>Apple Pay</strong> toggle above first.</li>
-                <li>Open <strong>Shortcuts → Automation → + → Transaction</strong>, pick your cards, and choose <strong>Run Immediately</strong>.</li>
-                <li>Add <strong>Open URLs</strong> pointing to your RinggitFlow URL with Amount, Merchant, and a unique <code>ref</code> (timestamp) so reloads don’t duplicate.</li>
-              </ol>
-              <div class="code-snippet">?auto=1&amp;channel=apple_pay&amp;amount=[Amount]&amp;merchant=[Merchant]&amp;ref=[Date]</div>
-            </div>
+  <div class="guide-card">
+    <div class="guide-badge">iPhone · Apple Pay</div>
+    <h3>iOS Shortcuts “Transaction” Trigger</h3>
+    <ol>
+      <li>Turn <strong>ON</strong> the <strong>Apple Pay</strong> toggle above.</li>
+      <li>In <strong>Shortcuts → Automation → + → Transaction</strong>, pick your Apple Pay cards and set <strong>Run Immediately</strong>.</li>
+      <li>Format <code>Merchant</code> &amp; <code>ref</code> (URL-encoded, no raw spaces/colons), then <strong>Open URLs</strong> using your full site URL below.</li>
+    </ol>
+    <div class="code-snippet">https://&lt;user&gt;.github.io/&lt;repo&gt;/?auto=1&amp;channel=apple_pay&amp;amount=14.90&amp;merchant=Zus%20Coffee&amp;ref=20261218-1</div>
+  </div>
 
-            <div class="guide-card">
-              <div class="guide-badge guide-badge-blue">Samsung · Samsung Pay</div>
-              <h3>Modes &amp; Routines / Webhook Relay</h3>
-              <ol>
-                <li>Turn <strong>ON</strong> the <strong>Samsung Pay</strong> toggle above first.</li>
-                <li>Trigger on <strong>Samsung Wallet</strong> or bank payment alerts (MacroDroid / Tasker / Routines) and either open the deep-link URL or <code>POST</code> to <code>start-server.ps1</code>.</li>
-              </ol>
-              <div class="code-snippet">POST http://localhost:8787/api/capture {"channel":"samsung_pay","text":"...","ref":"SP-1"}</div>
-            </div>
+  <div class="guide-card">
+    <div class="guide-badge guide-badge-blue">Android · Samsung Pay</div>
+    <h3>Notification Automation / Webhook</h3>
+    <ol>
+      <li>Turn <strong>ON</strong> the <strong>Samsung Pay</strong> toggle above.</li>
+      <li>Use <strong>MacroDroid</strong> or <strong>Tasker</strong> on Samsung Wallet / bank alerts (Modes &amp; Routines alone has limited notification parsing).</li>
+      <li>Open the full <code>https://</code> URL below, or <code>POST</code> to <code>start-server.ps1</code> only when on the same PC/LAN[cite: 5, 16].</li>
+    </ol>
+    <div class="code-snippet">https://&lt;user&gt;.github.io/&lt;repo&gt;/?auto=1&amp;channel=samsung_pay&amp;amount=65.00&amp;merchant=Shell&amp;ref=SP-1</div>
+  </div>
 
-            <div class="guide-card">
-              <div class="guide-badge guide-badge-pink">Malaysia · DuitNow QR</div>
-              <h3>MAE / TNG eWallet / Bank QR Alerts</h3>
-              <ol>
-                <li>Turn <strong>ON</strong> the <strong>DuitNow QR</strong> toggle above first and enable push/SMS alerts in MAE, CIMB OCTO, or TNG eWallet.</li>
-                <li>Forward alerts via URL/webhook with <code>channel=duitnow_qr</code>, or paste the receipt text into the parser above to auto-categorize.</li>
-              </ol>
-              <div class="code-snippet">?auto=1&amp;channel=duitnow_qr&amp;amount=[Amount]&amp;merchant=[Merchant]&amp;ref=[Ref]</div>
-            </div>
-          </div>
+  <div class="guide-card">
+    <div class="guide-badge guide-badge-pink">Malaysia · DuitNow QR</div>
+    <h3>No Auto-Trigger on iOS · Fast Capture</h3>
+    <ol>
+      <li>iOS cannot auto-trigger on MAE, TNG eWallet, or QR scans—only Apple Pay has a Transaction trigger.</li>
+      <li>Use a <strong>Back Tap / Home Screen Shortcut</strong> (Clipboard/OCR → full <code>https://</code> URL) or paste the receipt into the parser above.</li>
+    </ol>
+    <div class="code-snippet">https://&lt;user&gt;.github.io/&lt;repo&gt;/?auto=1&amp;channel=duitnow_qr&amp;amount=16.50&amp;merchant=Pelita&amp;ref=DN-1</div>
+  </div>
+</div>
         </article>
       </section>
 
