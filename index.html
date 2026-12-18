@@ -381,6 +381,7 @@
         </div>
 
         <!-- Real-World Setup Guides -->
+        <!-- Real-World Setup Guides -->
         <article class="card">
           <div class="card-head">
             <div>
@@ -394,31 +395,31 @@
               <div class="guide-badge">iPhone · Apple Pay</div>
               <h3>iOS Shortcuts “Transaction” Trigger</h3>
               <ol>
-                <li>Open <strong>Shortcuts → Automation → + → Transaction</strong>.</li>
-                <li>Select your Apple Pay cards and choose <strong>Run Immediately</strong>.</li>
-                <li>Add action <strong>Get Contents of URL</strong> (POST) or <strong>Open URLs</strong> pointing to your Ringgit Flow URL below with Amount &amp; Merchant variables.</li>
+                <li>Turn <strong>ON</strong> the <strong>Apple Pay</strong> toggle above first.</li>
+                <li>Open <strong>Shortcuts → Automation → + → Transaction</strong>, pick your cards, and choose <strong>Run Immediately</strong>.</li>
+                <li>Add <strong>Open URLs</strong> pointing to your RinggitFlow URL with Amount, Merchant, and a unique <code>ref</code> (timestamp) so reloads don’t duplicate.</li>
               </ol>
-              <div class="code-snippet">?capture=1&amp;method=apple_pay&amp;amount=[Amount]&amp;merchant=[Merchant]</div>
+              <div class="code-snippet">?auto=1&amp;channel=apple_pay&amp;amount=[Amount]&amp;merchant=[Merchant]&amp;ref=[Date]</div>
             </div>
 
             <div class="guide-card">
               <div class="guide-badge guide-badge-blue">Samsung · Samsung Pay</div>
-              <h3>Modes &amp; Routines / Notification Listener</h3>
+              <h3>Modes &amp; Routines / Webhook Relay</h3>
               <ol>
-                <li>Use <strong>Samsung Modes &amp; Routines</strong> (or MacroDroid / Tasker) triggered when <strong>Samsung Wallet</strong> or your banking app sends a payment notification.</li>
-                <li>Forward the notification text to the local webhook <code>POST /api/capture</code> or paste into the Smart Parser above.</li>
+                <li>Turn <strong>ON</strong> the <strong>Samsung Pay</strong> toggle above first.</li>
+                <li>Trigger on <strong>Samsung Wallet</strong> or bank payment alerts (MacroDroid / Tasker / Routines) and either open the deep-link URL or <code>POST</code> to <code>start-server.ps1</code>.</li>
               </ol>
-              <div class="code-snippet">POST http://localhost:8787/api/capture {"text": "..."}</div>
+              <div class="code-snippet">POST http://localhost:8787/api/capture {"channel":"samsung_pay","text":"...","ref":"SP-1"}</div>
             </div>
 
             <div class="guide-card">
               <div class="guide-badge guide-badge-pink">Malaysia · DuitNow QR</div>
               <h3>MAE / TNG eWallet / Bank QR Alerts</h3>
               <ol>
-                <li>Enable push/SMS alerts in MAE, CIMB OCTO, or Touch ’n Go eWallet for DuitNow QR payments.</li>
-                <li>Forward the alert automatically via iOS Shortcut / Android Notification webhook, or paste the confirmation message to auto-categorize immediately.</li>
+                <li>Turn <strong>ON</strong> the <strong>DuitNow QR</strong> toggle above first and enable push/SMS alerts in MAE, CIMB OCTO, or TNG eWallet.</li>
+                <li>Forward alerts via URL/webhook with <code>channel=duitnow_qr</code>, or paste the receipt text into the parser above to auto-categorize.</li>
               </ol>
-              <div class="code-snippet">Auto-matches merchant keywords &amp; RM amount</div>
+              <div class="code-snippet">?auto=1&amp;channel=duitnow_qr&amp;amount=[Amount]&amp;merchant=[Merchant]&amp;ref=[Ref]</div>
             </div>
           </div>
         </article>
