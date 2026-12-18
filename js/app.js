@@ -115,11 +115,40 @@
       source: txData.source || 'Manual Entry',
       note: txData.note || ''
     };
+    if (txData.ref) {
+      tx.ref = String(txData.ref).trim();
+    }
     state.transactions.unshift(tx);
     state.selectedMonth = tx.date.slice(0, 7);
     STORE.saveState(state);
     render();
     return tx;
+  }
+
+  function recordAutomatedTransaction(txData, labelPrefix) {
+    if (!txData) return null;
+    const normalizedMethod = PARSER.normalizePaymentMethod(txData.method || txData.channel) ||
+      PARSER.detectPaymentMethod((txData.merchant || '') + ' ' + (txData.note || ''));
+    const pm = getMethodObj(normalizedMethod);
+
+    if (normalizedMethod !== 'manual' && state.autoCaptureEnabled[normalizedMethod] === false) {
+      showToast(pm.name + ' auto-capture is paused. Enable it in Auto-Capture.');
+      return null;
+    }
+
+    const candidate = Object.assign({}, txData, {
+      method: normalizedMethod,
+      category: txData.category || PARSER.detectCategory(txData.merchant, txData.note || ''),
+      source: txData.source || ('Auto · ' + pm.short)
+    });
+
+    if (STORE.isDuplicateTransaction(state, candidate)) {
+      return null;
+    }
+
+    const saved = addTransaction(candidate);
+    showToast((labelPrefix || 'Auto-logged') + ': ' + formatRm(saved.amount) + ' at ' + saved.merchant + ' (' + pm.short + ')');
+    return saved;
   }
 
   function updateTransaction(id, updates) {
@@ -601,8 +630,7 @@
     if (!global.location || !global.location.search) return;
     const parsed = PARSER.parseUrlCapture(global.location.search);
     if (!parsed) return;
-    const tx = addTransaction(parsed);
-    showToast('Shortcut captured: ' + formatRm(tx.amount) + ' at ' + tx.merchant);
+    recordAutomatedTransaction(parsed, 'Shortcut captured');
     try {
       const cleanUrl = global.location.pathname + global.location.hash;
       global.history.replaceState({}, document.title, cleanUrl);
@@ -624,12 +652,10 @@
             if (item.text) {
               const res = PARSER.parseNotificationText(item.text, item.date);
               if (res.ok) {
-                addTransaction(res.transaction);
-                showToast('Webhook captured: ' + formatRm(res.transaction.amount) + ' at ' + res.transaction.merchant);
+                recordAutomatedTransaction(Object.assign({}, res.transaction, { ref: item.ref }), 'Webhook captured');
               }
             } else if (item.amount) {
-              addTransaction(item);
-              showToast('Webhook captured: ' + formatRm(item.amount) + ' at ' + (item.merchant || 'Merchant'));
+              recordAutomatedTransaction(item, 'Webhook captured');
             }
           });
         }
