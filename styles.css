@@ -37,12 +37,20 @@ html,
 body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.45;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 button,
@@ -337,6 +345,7 @@ textarea {
   display: none;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
   animation: fadeSlide 0.28s var(--ease-apple);
 }
 
@@ -373,8 +382,16 @@ textarea {
   gap: 18px;
 }
 
+.bento-hero > *,
+.bento-analytics > *,
+.bento-two > * {
+  min-width: 0;
+}
+
 /* Cards */
 .card {
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
@@ -1685,6 +1702,12 @@ textarea {
   .main-content {
     padding: 16px 14px 48px;
   }
+  .card {
+    padding: 18px 16px;
+  }
+  .toolbar-actions {
+    flex-wrap: wrap;
+  }
   .bento-hero {
     grid-template-columns: 1fr;
   }
@@ -1813,6 +1836,7 @@ textarea {
 }
 
 .month-option-btn {
+  position: relative;
   border: 1px solid transparent;
   background: var(--bg-subtle);
   border-radius: 10px;
@@ -1821,6 +1845,33 @@ textarea {
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.month-option-btn.has-data::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--apple-blue);
+}
+
+.month-option-btn.is-active.has-data::after {
+  background: #ffffff;
+}
+
+.import-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.import-actions button {
+  width: 100%;
+  justify-content: center;
 }
 
 .month-option-btn:hover {
