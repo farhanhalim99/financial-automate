@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ringgit Flow — Personal Spend & Salary Tracker</title>
-  <link rel="stylesheet" href="styles.css" />
-
-   <title>RinggitFlow — Personal Spend &amp; Salary Tracker</title>
-          <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
-          <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
-          <link rel="manifest" href="manifest.json" />
-              <meta name="theme-color" content="#eef2f8" />
+  <title>Ringgit Flow — Personal Spend &amp; Salary Tracker</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="icon" type="image/png" href="icons/icon-180.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#eef2f8" />
 </head>
 <body>
   <div class="app-shell">
@@ -19,11 +17,7 @@
       <div class="topbar-inner">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <img src="icons/icon-180.png" alt="RinggitFlow logo" class="brand-icon-img" />
-              <rect x="2.5" y="5" width="19" height="14" rx="3.5" />
-              <path d="M2.5 10h19" />
-              <path d="M7 15h4" />
-            </svg>
+            <img src="icons/icon-180.png" alt="Ringgit Flow logo" class="brand-icon-img" />
           </div>
           <div class="brand-text">
             <div class="brand-title-row">
@@ -248,6 +242,8 @@
             <div class="toolbar-actions">
               <button id="exportCsvBtn" class="btn-secondary-sm">Export CSV</button>
               <button id="exportJsonBtn" class="btn-secondary-sm">Backup JSON</button>
+              <button id="importJsonBtn" class="btn-secondary-sm">Import JSON</button>
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
               <button id="resetMonthTxBtn" class="btn-danger-sm">Reset Month</button>
             </div>
           </div>
@@ -666,13 +662,26 @@
     </div>
   </div>
 
+  <!-- Import JSON Modal -->
+  <div id="importJsonModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importJsonTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <h3 id="importJsonTitle" class="modal-title confirm-title">Import Backup JSON</h3>
+      <p id="importJsonSummary" class="confirm-message"></p>
+      <div class="import-actions">
+        <button type="button" id="importMergeBtn" class="btn-primary">Merge New Transactions</button>
+        <button type="button" id="importReplaceBtn" class="btn-danger">Replace All Data</button>
+        <button type="button" id="importCancelBtn" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script defer src="js/data.js"></script>
-  <script defer src="js/parser.js"></script>
-  <script defer src="js/charts.js"></script>
-  <script defer src="js/store.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/data.js?v=3"></script>
+  <script defer src="js/parser.js?v=3"></script>
+  <script defer src="js/charts.js?v=3"></script>
+  <script defer src="js/store.js?v=3"></script>
+  <script defer src="js/app.js?v=3"></script>
 </body>
 </html>
